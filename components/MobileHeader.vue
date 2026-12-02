@@ -78,7 +78,7 @@ const showSearch = ref(false)
       >
         <MagnifyingGlassIcon class="size-4" />
       </button>
-      <VersionPicker />
+      <VersionPicker :version="version" />
     </div>
   </header>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import { useHead, useSeoMeta } from '@unhead/vue'
 import { laravel } from '../manifest.json'
 
 useHead({

@@ -1,19 +1,21 @@
 <script setup>
+import { useSeoMeta } from '@unhead/vue'
 import { laravel } from '~/manifest.json'
 
 const props = defineProps({
+  status: Number,
   error: {
     type: Object,
     default: () => ({ statusCode: 404, statusMessage: 'Not Found' }),
   },
 })
 
-const statusCode = computed(() => props.error?.statusCode || 500)
+const statusCode = computed(() => props.error?.status ?? props.status ?? props.error?.statusCode ?? 500)
 const isNotFound = computed(() => statusCode.value === 404)
 const heading = computed(() => isNotFound.value ? 'Command not found' : 'Something went wrong')
 const message = computed(() => isNotFound.value
   ? "We couldn't find that page. The command may have been removed or never existed in this version."
-  : props.error?.statusMessage || 'An unexpected error occurred.'
+  : props.error?.message || props.error?.statusMessage || 'An unexpected error occurred.'
 )
 const latestVersion = laravel[0]
 
@@ -25,7 +27,6 @@ useSeoMeta({
   ogDescription: message.value,
 })
 
-const handleHome = () => clearError({ redirect: '/' })
 </script>
 
 <template>
@@ -39,12 +40,12 @@ const handleHome = () => clearError({ redirect: '/' })
         {{ message }}
       </p>
       <div class="flex items-center justify-center gap-3">
-        <button
-          @click="handleHome"
+        <NuxtLink
+          href="/"
           class="font-sans text-sm font-medium px-4 py-2 rounded-md bg-artisan-accent text-white hover:opacity-90 transition-opacity"
         >
           Go home
-        </button>
+        </NuxtLink>
         <NuxtLink
           :to="`/${latestVersion}`"
           class="font-sans text-sm font-medium px-4 py-2 rounded-md border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"

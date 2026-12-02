@@ -1,15 +1,32 @@
 <script setup>
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
 
-const colorIcon = computed(() => {
-  switch (useColorMode().preference) {
-    case 'system':
-      return 'system'
-    case 'light':
-      return 'light'
-    case 'dark':
-      return 'dark'
-  }
+const colorIcon = ref('system')
+let scheme
+function applyTheme() {
+  const dark = colorIcon.value === 'dark' || (colorIcon.value === 'system' && scheme.matches)
+  document.documentElement.classList.toggle('dark', dark)
+  document.documentElement.classList.toggle('light', !dark)
+}
+function setTheme(theme) {
+  colorIcon.value = theme
+  try { localStorage.setItem('nuxt-color-mode', theme) } catch {}
+  window.dispatchEvent(new CustomEvent('artisan:theme', { detail: theme }))
+}
+function syncTheme(event) {
+  colorIcon.value = event.detail
+  applyTheme()
+}
+onMounted(() => {
+  scheme = matchMedia('(prefers-color-scheme: dark)')
+  try { colorIcon.value = localStorage.getItem('nuxt-color-mode') || 'system' } catch {}
+  applyTheme()
+  scheme.addEventListener('change', applyTheme)
+  window.addEventListener('artisan:theme', syncTheme)
+})
+onBeforeUnmount(() => {
+  scheme?.removeEventListener('change', applyTheme)
+  window.removeEventListener('artisan:theme', syncTheme)
 })
 </script>
 
@@ -36,13 +53,13 @@ const colorIcon = computed(() => {
     <transition enter-active-class="transition ease-out duration-100" enter-from-class="transform opacity-0 scale-95" enter-to-class="transform opacity-100 scale-100" leave-active-class="transition ease-in duration-75" leave-from-class="transform opacity-100 scale-100" leave-to-class="transform opacity-0 scale-95">
       <MenuItems class="absolute right-0 bottom-full z-10 mb-1 w-36 origin-bottom-right rounded-lg bg-white dark:bg-gray-900 shadow-lg ring-1 ring-gray-200 dark:ring-gray-700 focus:outline-none">
         <div class="py-1">
-          <MenuItem @click="$colorMode.preference = 'system'" v-slot="{ active }" as="div">
+          <MenuItem @click="setTheme('system')" v-slot="{ active }" as="div">
             <div :class="[active ? 'bg-gray-100 dark:bg-gray-800' : '', 'text-gray-700 dark:text-gray-400 block px-3 py-1.5 text-xs cursor-pointer']">System</div>
           </MenuItem>
-          <MenuItem @click="$colorMode.preference = 'light'" v-slot="{ active }" as="div">
+          <MenuItem @click="setTheme('light')" v-slot="{ active }" as="div">
             <div :class="[active ? 'bg-gray-100 dark:bg-gray-800' : '', 'text-gray-700 dark:text-gray-400 block px-3 py-1.5 text-xs cursor-pointer']">Light</div>
           </MenuItem>
-          <MenuItem @click="$colorMode.preference = 'dark'" v-slot="{ active }" as="div">
+          <MenuItem @click="setTheme('dark')" v-slot="{ active }" as="div">
             <div :class="[active ? 'bg-gray-100 dark:bg-gray-800' : '', 'text-gray-700 dark:text-gray-400 block px-3 py-1.5 text-xs cursor-pointer']">Dark</div>
           </MenuItem>
         </div>

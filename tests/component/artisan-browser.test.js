@@ -3,6 +3,9 @@ import { shallowMount } from '@vue/test-utils'
 import { nextTick, reactive } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import ArtisanBrowser from '~/components/ArtisanBrowser.vue'
+import { router } from '@inertiajs/vue3'
+
+vi.mock('@inertiajs/vue3', () => ({ router: { replace: vi.fn() } }))
 
 class IntersectionObserver {
   observe() {}
@@ -10,25 +13,21 @@ class IntersectionObserver {
 }
 
 const mountBrowser = (query = {}, hash = '') => {
-  const route = reactive({ query, hash })
-  const router = {
-    replace: vi.fn(({ query: nextQuery }) => {
-      route.query = nextQuery
-      return Promise.resolve()
-    }),
-  }
+  const params = new URLSearchParams(query)
+  const page = reactive({ url: `/12.x${params.size ? `?${params}` : ''}${hash}` })
+  history.replaceState(null, '', page.url)
+  router.replace.mockClear()
 
   const wrapper = shallowMount(ArtisanBrowser, {
     props: { version: '12.x' },
     global: {
       mocks: {
-        $route: route,
-        $router: router,
+        $page: page,
       },
     },
   })
 
-  return { route, router, wrapper }
+  return { page, router, wrapper }
 }
 
 describe('ArtisanBrowser search query', () => {
@@ -47,10 +46,7 @@ describe('ArtisanBrowser search query', () => {
 
     wrapper.vm.filterResults(' cache ')
 
-    expect(router.replace).toHaveBeenCalledWith({
-      query: { ref: 'docs', q: 'cache' },
-      hash: '#cache-clear',
-    })
+    expect(router.replace).toHaveBeenCalledWith(expect.objectContaining({ url: '/12.x?ref=docs&q=cache#cache-clear' }))
   })
 
   it('removes q when the search is cleared', () => {
@@ -58,16 +54,13 @@ describe('ArtisanBrowser search query', () => {
 
     wrapper.vm.filterResults('')
 
-    expect(router.replace).toHaveBeenCalledWith({
-      query: { ref: 'docs' },
-      hash: '',
-    })
+    expect(router.replace).toHaveBeenCalledWith(expect.objectContaining({ url: '/12.x?ref=docs' }))
   })
 
   it('tracks q changes from browser navigation', async () => {
-    const { route, wrapper } = mountBrowser({ q: 'cache' })
+    const { page, wrapper } = mountBrowser({ q: 'cache' })
 
-    route.query.q = 'route'
+    page.url = '/12.x?q=route'
     await nextTick()
 
     expect(wrapper.vm.filter).toBe('route')

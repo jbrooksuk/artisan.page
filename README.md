@@ -18,7 +18,7 @@ A bookmarkable, searchable cheatsheet for [Laravel's](https://laravel.com) Artis
 
 ## Generation
 
-Artisan.page is a static Nuxt site fed by one JSON file per Laravel major version, under `assets/<version>.x.json`. Those files are produced by a GitHub Actions workflow that spins up a disposable Laravel install for each version, introspects its registered Artisan commands, and commits the result back to the repo.
+Artisan.page is a Laravel Rust application with a Vue frontend rendered through Inertia. It is fed by one JSON file per Laravel major version, under `assets/<version>.x.json`. Those files are produced by a GitHub Actions workflow that spins up a disposable Laravel install for each version, introspects its registered Artisan commands, and commits the result back to the repo.
 
 ### The workflow
 
@@ -46,20 +46,24 @@ You normally shouldn't need to — the CI job is the source of truth. If you wan
 
 ## Build Setup
 
+Install Rust through rustup (the version is pinned in `rust-toolchain.toml`) and Node 24. No database or queue worker is needed.
+
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+npm ci
+npm run build
+npm start
 ```
+
+The server defaults to port 3000; set `PORT` to override it. The build starts a temporary Laravel Rust server and a Vue SSR worker, enumerates routes from the catalog, and saves HTML, Markdown, Open Graph images, `robots.txt`, and sitemap files to `storage/generated`. `npm run generate` reruns this step with an already built Rust binary and Vite bundle. The generator must run before starting the serving processes, as both use the local Inertia SSR port.
+
+```bash
+npm test
+php tests/php/signature-description.php
+# Run against the built app with npm start running:
+node tests/http.mjs
+```
+
+For production, compile a release binary with `cargo build --release --locked` and set `ARTISAN_BINARY=target/release/artisan-page` when generating and serving. Run from the application root with `assets/`, `public/`, `resources/views/`, `storage/generated/`, the SSR bundle, and installed npm dependencies. Set `APP_ENV=production`, `APP_URL` to the actual site origin, and a persistent `APP_KEY` in the host's secret store. The public server and SSR worker may be run separately by a process manager (`artisan-page serve` with `INERTIA_SSR=true`, and `node bootstrap/ssr/app.js`). The files in `storage/generated` are a build artifact, not a standalone static hosting target: the Rust server selects HTML, Markdown, or Inertia JSON at the same URL.
 
 ## Credits
 

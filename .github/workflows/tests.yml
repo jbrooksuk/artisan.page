@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   tests:
-    name: Vitest
+    name: Vue and Laravel Rust
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install 1.99.0 --profile minimal
+
       - name: Run tests
         run: npm test
 
@@ -39,18 +42,16 @@ jobs:
       - name: Build production server
         run: npm run build
 
-      - name: Smoke test standalone production server
+      - name: Test generated files and runtime HTTP contracts
         run: |
-          runtime=$(mktemp -d)
-          cp -R .output/. "$runtime/"
-          PORT=3000 HOST=127.0.0.1 node "$runtime/server/index.mjs" > "$runtime/server.log" 2>&1 &
+          PORT=3000 node scripts/serve.mjs > /tmp/artisan-server.log 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true; rm -rf "$runtime"' EXIT
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
 
           if ! curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 \
             http://127.0.0.1:3000/ -o /dev/null; then
-            cat "$runtime/server.log"
+            cat /tmp/artisan-server.log
             exit 1
           fi
 
-          curl --fail --silent --show-error http://127.0.0.1:3000/api/versions
+          node tests/http.mjs

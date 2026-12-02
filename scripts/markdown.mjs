@@ -1,38 +1,6 @@
-import { laravel } from '../../manifest.json'
+import manifest from '../manifest.json' with { type: 'json' }
 
-const versionMap = {
-  '13.x': () => import('~/assets/13.x.json'),
-  '12.x': () => import('~/assets/12.x.json'),
-  '11.x': () => import('~/assets/11.x.json'),
-  '10.x': () => import('~/assets/10.x.json'),
-  '9.x': () => import('~/assets/9.x.json'),
-  '8.x': () => import('~/assets/8.x.json'),
-  '7.x': () => import('~/assets/7.x.json'),
-  '6.x': () => import('~/assets/6.x.json'),
-  '5.x': () => import('~/assets/5.x.json'),
-}
-
-function prefersMarkdown(accept) {
-  if (!accept) return false
-
-  const entries = accept.split(',').map((part) => {
-    const [type, ...params] = part.trim().split(';').map((s) => s.trim())
-    const qParam = params.find((p) => p.startsWith('q='))
-    const q = qParam ? parseFloat(qParam.slice(2)) : 1
-    return { type: (type || '').toLowerCase(), q: Number.isFinite(q) ? q : 1 }
-  })
-
-  const mdQ = entries
-    .filter((e) => e.type === 'text/markdown')
-    .reduce((max, e) => Math.max(max, e.q), -1)
-  if (mdQ < 0) return false
-
-  const htmlQ = entries
-    .filter((e) => e.type === 'text/html' || e.type === 'application/xhtml+xml')
-    .reduce((max, e) => Math.max(max, e.q), -1)
-
-  return mdQ >= htmlQ
-}
+const { laravel } = manifest
 
 function hasDefault(value) {
   return value !== null && value !== undefined && value !== false && value !== ''
@@ -43,24 +11,7 @@ function formatDefault(value) {
   return `; default: \`${typeof value === 'string' ? value : JSON.stringify(value)}\``
 }
 
-function parsePath(pathname) {
-  const clean = pathname.replace(/\/+$/, '') || '/'
-  if (clean === '/') return { route: 'index' }
-
-  const isMarkdownPath = clean.endsWith('.md')
-  const routePath = isMarkdownPath ? clean.slice(0, -3) : clean
-
-  const parts = routePath.split('/').filter(Boolean)
-  if (parts.length === 1 && /^\d+\.x$/.test(parts[0])) {
-    return { route: 'version', version: parts[0], isMarkdownPath }
-  }
-  if (parts.length === 2 && /^\d+\.x$/.test(parts[0]) && /^[\w-]+$/.test(parts[1])) {
-    return { route: 'command', version: parts[0], command: parts[1], isMarkdownPath }
-  }
-  return null
-}
-
-function renderHome() {
+export function renderHome() {
   const lines = []
   lines.push('# Artisan.page')
   lines.push('')
@@ -82,7 +33,7 @@ function renderHome() {
   return lines.join('\n')
 }
 
-function renderVersionIndex(version, commands, isMarkdownPath) {
+export function renderVersionIndex(version, commands, isMarkdownPath) {
   const lines = []
   lines.push(`# Laravel ${version} Artisan commands`)
   lines.push('')
@@ -103,7 +54,7 @@ function renderVersionIndex(version, commands, isMarkdownPath) {
   return lines.join('\n')
 }
 
-function renderCommand(command, version, isMarkdownPath) {
+export function renderCommand(command, version, isMarkdownPath) {
   const lines = []
   lines.push(`# \`php artisan ${command.name}\``)
   lines.push('')
@@ -158,39 +109,3 @@ function renderCommand(command, version, isMarkdownPath) {
   lines.push(`Source: https://artisan.page/${version}/${slug}${isMarkdownPath ? '.md' : ''}`)
   return lines.join('\n')
 }
-
-export default defineEventHandler(async (event) => {
-  const method = event.method || event.node?.req?.method || 'GET'
-  if (method !== 'GET' && method !== 'HEAD') return
-
-  const url = getRequestURL(event)
-  const parsed = parsePath(url.pathname)
-  if (!parsed) return
-
-  if (!parsed.isMarkdownPath) setHeader(event, 'Vary', 'Accept')
-
-  const accept = getHeader(event, 'accept')
-  if (!parsed.isMarkdownPath && !prefersMarkdown(accept)) return
-
-  let body
-  if (parsed.route === 'index') {
-    body = renderHome()
-  } else if (parsed.route === 'version') {
-    if (!laravel.includes(parsed.version)) return
-    const commands = (await versionMap[parsed.version]()).default
-    body = renderVersionIndex(parsed.version, commands, parsed.isMarkdownPath)
-  } else if (parsed.route === 'command') {
-    if (!laravel.includes(parsed.version)) return
-    const commands = (await versionMap[parsed.version]()).default
-    const match = commands.find((c) => c.name.replace(':', '') === parsed.command)
-    if (!match) return
-    body = renderCommand(match, parsed.version, parsed.isMarkdownPath)
-  }
-
-  if (!body) return
-
-  const tokens = Math.ceil(body.length / 4)
-  setHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-  setHeader(event, 'x-markdown-tokens', String(tokens))
-  return body
-})

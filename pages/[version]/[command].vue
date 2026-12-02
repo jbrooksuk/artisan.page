@@ -1,24 +1,10 @@
 <script setup>
-import { laravel } from '~/manifest.json'
+import { useHead, useSeoMeta } from '@unhead/vue'
 import groupBy from 'lodash.groupby'
 
-const route = useRoute()
-const commandName = route.params.command
-const commandVersion = route.params.version
-const commandData = await import(`../../assets/${commandVersion}.json`)
-const allCommands = commandData.default
-const command = allCommands.filter(
-  command => command.name.replace(':', '') === commandName
-)[0]
-
-if (! command) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: `Command Not Found - ${commandName}`
-  })
-}
-
-const currentVersion = commandVersion || laravel[0]
+const { command, commands: allCommands, version: commandVersion } = defineProps({ command: Object, commands: Array, version: String })
+const commandName = command.name.replace(':', '')
+const currentVersion = commandVersion
 
 const commandLinks = computed(() => {
   return Object.fromEntries(
@@ -30,12 +16,6 @@ const commandLinks = computed(() => {
       })
     ).sort((a, b) => a[0].localeCompare(b[0]))
   )
-})
-
-definePageMeta({
-  validate: async(route) => {
-    return /^[\d\.x]+$/.test(route.params.version) && /^[\w\-]+$/.test(route.params.command)
-  }
 })
 
 const sanitise = (text, max) => {
@@ -56,7 +36,7 @@ useHead({
   link: [
     {
       rel: 'canonical',
-      href: `https://artisan.page${route.path}`,
+      href: `https://artisan.page/${commandVersion}/${commandName}`,
     },
   ],
   script: [
@@ -155,7 +135,7 @@ const sponsorClick = () => {
           <LogoIcon id="cmd-sidebar-logo" class="h-[30px] w-auto" />
           <span class="sr-only">Artisan.page</span>
         </NuxtLink>
-        <VersionPicker />
+        <VersionPicker :version="currentVersion" />
       </div>
 
       <!-- Command List -->

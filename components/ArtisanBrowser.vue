@@ -24,7 +24,7 @@
           <LogoIcon id="sidebar-logo" class="h-[30px] w-auto" />
           <span class="sr-only">Artisan.page</span>
         </NuxtLink>
-        <VersionPicker />
+        <VersionPicker :version="currentVersion" />
       </div>
 
       <!-- Search -->
@@ -168,6 +168,7 @@
 
 <script>
 import { scrollToAnchor } from 'usemods'
+import { router } from '@inertiajs/vue3'
 import { laravel } from '../manifest.json'
 import groupBy from 'lodash.groupby'
 import Fuse from 'fuse.js'
@@ -179,21 +180,24 @@ export default {
     version: {
       type: String,
     },
+    initialCommands: { type: Array, default: () => [] },
   },
   data() {
     return {
       showBackToTop: false,
       showMobileSearch: false,
       currentVersion: null,
-      commandData: [],
+      commandData: this.initialCommands,
       filter: '',
       activeCommand: null,
     }
   },
   created() {
     this.currentVersion = this.version || laravel[0]
-    this.filter = this.queryFilter(this.$route.query.q)
-    this.loadData(this.currentVersion)
+    this.filter = this.query.get('q') || ''
+  },
+  mounted() {
+    this.observeCommands()
   },
   beforeUnmount() {
     if (this._observer) {
@@ -201,26 +205,17 @@ export default {
     }
   },
   watch: {
-    '$route.query.q'(value) {
-      const filter = this.queryFilter(value)
-
-      if (filter !== this.filter) {
-        this.filter = filter
-      }
+    '$page.url'() {
+      this.filter = this.query.get('q') || ''
     },
-    commandData() {
-      window.location.hash &&
-        this.$nextTick(() => {
-          scrollToAnchor(window.location.hash.replace('#', ''))
-        })
-
-      // Set up intersection observer for active command tracking
-      this.$nextTick(() => {
-        this.setupScrollObserver()
-      })
+    filter() {
+      this.$nextTick(this.setupScrollObserver)
     },
   },
   computed: {
+    query() {
+      return new URL(this.$page.url, 'https://artisan.page').searchParams
+    },
     fuse() {
       return new Fuse(this.commandData, {
         keys: [
@@ -253,9 +248,9 @@ export default {
     },
   },
   methods: {
-    async loadData(version) {
-      const commands = await import(`../assets/${version}.json`)
-      this.commandData = commands.default
+    observeCommands() {
+      if (window.location.hash) scrollToAnchor(window.location.hash.slice(1))
+      this.setupScrollObserver()
     },
     handleScroll() {
       const el = this.$refs.mainContent
@@ -270,26 +265,11 @@ export default {
       const filter = value.trim()
       this.filter = filter
 
-      if (this.queryFilter(this.$route.query.q) === filter) {
-        return
-      }
-
-      const query = { ...this.$route.query }
-
-      if (filter) {
-        query.q = filter
-      } else {
-        delete query.q
-      }
-
-      this.$router.replace({ query, hash: this.$route.hash })
-    },
-    queryFilter(value) {
-      if (Array.isArray(value)) {
-        return value[0] || ''
-      }
-
-      return value || ''
+      const url = new URL(window.location.href)
+      if ((url.searchParams.get('q') || '') === filter) return
+      if (filter) url.searchParams.set('q', filter)
+      else url.searchParams.delete('q')
+      router.replace({ url: `${url.pathname}${url.search}${url.hash}`, preserveScroll: true, preserveState: true })
     },
     setupScrollObserver() {
       if (this._observer) {
