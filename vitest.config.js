@@ -14,7 +14,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    setupFiles: ['./tests/setup/nitro-globals.js'],
     include: ['tests/**/*.test.js'],
   },
 })

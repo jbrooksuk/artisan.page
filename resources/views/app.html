@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+    <script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('nuxt-color-mode') || preference; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.add(dark ? 'dark' : 'light');
+      })();
+    </script>
+    <script src="https://cdn.usefathom.com/script.js" data-site="FMUFNTYW" data-canonical="false" data-included-domains="artisan.page" defer></script>
+    {{ vite("frontend/app.js") }}
+    {{ inertia_head }}
+  </head>
+  <body>{{ inertia }}</body>
+</html>

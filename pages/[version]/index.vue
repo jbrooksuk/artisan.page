@@ -1,24 +1,18 @@
 <script setup>
-const route = useRoute()
-const version = route.params.version
+import { useHead, useSeoMeta } from '@unhead/vue'
 
-const commandData = await import(`../../assets/${version}.json`)
-const allCommands = commandData.default
-
-definePageMeta({
-  validate: async(route) => {
-    return /^[\d\.x]+$/.test(route.params.version)
-  }
-})
+const { version, commands: allCommands, home } = defineProps({ version: String, commands: Array, home: Boolean })
+const canonical = home ? 'https://artisan.page' : `https://artisan.page/${version}`
+const homeDescription = `The Laravel ${version} Artisan cheatsheet. Discover Laravel ${version} php artisan commands.`
 
 useHead({
   link: [
     {
       rel: 'canonical',
-      href: `https://artisan.page${route.path}`,
+      href: home ? `${canonical}/` : canonical,
     },
   ],
-  script: [
+  script: home ? [] : [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
@@ -59,25 +53,25 @@ useHead({
   ],
 })
 
-const ogImageUrl = `https://artisan.page/og/${version}.png`
+const ogImageUrl = home ? 'https://artisan.page/og.png' : `https://artisan.page/og/${version}.png`
 
 useSeoMeta({
   title: version,
   titleTemplate: 'Laravel v%s - The Laravel Artisan Cheatsheet',
 
-  description: `The Laravel ${version} Artisan cheatsheet — browse and search ${allCommands.length} php artisan commands.`,
+  description: home ? homeDescription : `The Laravel ${version} Artisan cheatsheet — browse and search ${allCommands.length} php artisan commands.`,
   ogTitle: `Laravel ${version} Artisan Cheatsheet - artisan.page`,
-  ogDescription: `Browse ${allCommands.length} php artisan commands for Laravel ${version}.`,
+  ogDescription: home ? homeDescription : `Browse ${allCommands.length} php artisan commands for Laravel ${version}.`,
   ogImage: ogImageUrl,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogUrl: `https://artisan.page/${version}`,
+  ogUrl: canonical,
   twitterTitle: `Laravel ${version} Artisan Cheatsheet - artisan.page`,
-  twitterDescription: `Browse ${allCommands.length} php artisan commands for Laravel ${version}.`,
+  twitterDescription: home ? homeDescription : `Browse ${allCommands.length} php artisan commands for Laravel ${version}.`,
   twitterImage: ogImageUrl,
 })
 </script>
 
 <template>
-  <ArtisanBrowser :version="$route.params.version" />
+  <ArtisanBrowser :key="version" :version="version" :initial-commands="allCommands" />
 </template>

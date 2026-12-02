@@ -1,18 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { laravel } from '~/manifest.json'
-import { loadCommandsFor, renderCommandSvg, renderVersionSvg } from '~/server/utils/og.js'
-
-describe('loadCommandsFor', () => {
-  it('loads the command list for a known version', async () => {
-    const commands = await loadCommandsFor(laravel[0])
-    expect(commands.length).toBeGreaterThan(0)
-    expect(commands[0]).toHaveProperty('name')
-  })
-
-  it('returns null for an unknown version', async () => {
-    expect(await loadCommandsFor('99.x')).toBeNull()
-  })
-})
+import { renderCommandSvg, renderVersionSvg } from '~/scripts/og.mjs'
 
 describe('renderCommandSvg', () => {
   it('renders the command, description and version', () => {

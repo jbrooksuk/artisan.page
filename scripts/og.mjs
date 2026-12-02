@@ -31,25 +31,6 @@ function loadFontFiles() {
   return fontFilesPromise
 }
 
-export const versionMap = {
-  '13.x': () => import('~/assets/13.x.json'),
-  '12.x': () => import('~/assets/12.x.json'),
-  '11.x': () => import('~/assets/11.x.json'),
-  '10.x': () => import('~/assets/10.x.json'),
-  '9.x': () => import('~/assets/9.x.json'),
-  '8.x': () => import('~/assets/8.x.json'),
-  '7.x': () => import('~/assets/7.x.json'),
-  '6.x': () => import('~/assets/6.x.json'),
-  '5.x': () => import('~/assets/5.x.json'),
-}
-
-export async function loadCommandsFor(version) {
-  const loader = versionMap[version]
-  if (!loader) return null
-  const { default: commands } = await loader()
-  return commands
-}
-
 export async function renderOgPng(svg) {
   const fontFiles = await loadFontFiles()
 

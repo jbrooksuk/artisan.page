@@ -4,6 +4,11 @@ node_modules
 nuxt.d.ts
 dist
 .output
+/target/
+/bootstrap/ssr/
+/storage/generated/
+/storage/generated-*/
+/public/build/
 .env
 .DS_STORE
 .history
