@@ -1,6 +1,7 @@
 <script setup>
-import { laravel } from '~/manifest.json'
 const route = useRoute()
+const title = 'Laravel Artisan Commands List & Cheat Sheet'
+const description = 'Search the PHP Artisan command list by Laravel version. Find the syntax, options, and arguments for migrations, queues, caching, and more.'
 
 useHead({
   link: [
@@ -12,15 +13,15 @@ useHead({
 })
 
 useSeoMeta({
-  title: laravel[0],
-  titleTemplate: 'Laravel v%s - The Laravel Artisan Cheatsheet',
+  title,
+  titleTemplate: null,
 
-  description: `The Laravel ${laravel[0]} Artisan cheatsheet. Discover Laravel ${laravel[0]} php artisan commands.`,
-  ogTitle: `Laravel ${laravel[0]} Artisan Cheatsheet - artisan.page`,
-  ogDescription: `The Laravel ${laravel[0]} Artisan cheatsheet. Discover Laravel ${laravel[0]} php artisan commands.`,
+  description,
+  ogTitle: title,
+  ogDescription: description,
   ogUrl: 'https://artisan.page',
-  twitterTitle: `Laravel ${laravel[0]} Artisan Cheatsheet - artisan.page`,
-  twitterDescription: `The Laravel ${laravel[0]} Artisan cheatsheet. Discover Laravel ${laravel[0]} php artisan commands.`,
+  twitterTitle: title,
+  twitterDescription: description,
 })
 </script>
 

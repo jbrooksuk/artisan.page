@@ -1,0 +1,96 @@
+{
+  "13.x": [
+    "about", "boostadd-skill", "boostinstall", "boostlist-skills", "boostmcp", "boostupdate",
+    "breezeinstall", "cacheforget", "channellist", "configcache", "configshow", "dbmonitor", "dbshow",
+    "dbtable", "dbwipe", "dev", "devlist", "down", "eventlist", "fortifyinstall", "horizon",
+    "horizoncontinue", "horizonstatus", "horizonterminate", "installapi", "installbroadcasting",
+    "keygenerate", "langpublish", "livewireconfig", "livewireconvert", "livewirelayout", "livewiremake",
+    "makeclass", "makecomponent", "makecontroller", "makeenum", "makeexception", "makefactory", "makemail",
+    "makenotification", "makenotifications-table", "makeprovider", "makequeue-table", "makerequest",
+    "makeresource", "makeseeder", "makeview", "makevolt", "mcpinspector", "mcpstart", "modelshow",
+    "novaasset", "novainstall", "novalens", "novapartition", "novapolicy", "novatable", "novatrend",
+    "novauser", "octanestop", "pail", "passporthash", "pulserestart", "queueclear", "queueflush",
+    "queuelisten", "queuepause", "reload", "reverbstart", "rosterscan", "routelist", "sailadd",
+    "sailpublish", "scheduleinterrupt", "schedulelist", "schedulepause", "schedulework", "schemadump",
+    "scoutdelete-index", "scoutindex", "serve", "telescopeclear", "telescoperesume", "telescopeshow",
+    "tinker", "up", "vaporschedule", "viewclear", "voltinstall"
+  ],
+  "12.x": [
+    "boostindex-rules", "boostlist-skills", "breezeinstall", "cacheclear", "cacheprune-stale-tags",
+    "channellist", "configclear", "configpublish", "dbseed", "dbtable", "dbwipe", "duskchrome-driver",
+    "duskcomponent", "duskpage", "env", "envencrypt", "fortifyinstall", "help", "horizon", "horizonpurge",
+    "inertiamiddleware", "inspire", "installapi", "invoke-serialized-closure", "jetstreaminstall",
+    "langpublish", "livewireform", "livewirelayout", "livewiremake", "makecache-table", "makeclass",
+    "makecommand", "makeconfig", "makecontroller", "makeenum", "makeexception", "makejob", "makelistener",
+    "makepolicy", "makequeue-batches-table", "makeresource", "makescope", "maketrait", "makeview",
+    "makevolt", "migratestatus", "modelprune", "modelshow", "nightwatchagent", "novacard",
+    "novacheck-license", "novapolicy", "novaresource", "novaresource-tool", "octanefrankenphp",
+    "octaneroadrunner", "octanestart", "optimize", "optimizeclear", "pennantpurge", "pulsework",
+    "queuelisten", "queuemonitor", "queuepause", "queuerestart", "reverbstart", "routelist",
+    "sanctumprune-expired", "scheduleclear-cache", "schedulefinish", "scheduleinterrupt", "schedulelist",
+    "scheduletest", "schemadump", "scoutimport", "scoutindex", "scoutqueue-import", "stubpublish",
+    "telescopelist", "telescopeshow", "test", "tinker", "vaporhealth-check", "vendorpublish"
+  ],
+  "11.x": [
+    "_complete", "authclear-resets", "boostexecute-tool", "boostinstall", "boostlist-skills", "boostupdate",
+    "breezeinstall", "configclear", "configshow", "dbseed", "down", "duskchrome-driver", "duskinstall",
+    "env", "envdecrypt", "envencrypt", "fortifyinstall", "horizonclear", "horizonlist", "horizonpause",
+    "horizonwork", "inertiamiddleware", "inertiastart-ssr", "inspire", "installbroadcasting",
+    "invoke-serialized-closure", "list", "livewireconfig", "livewireconfigure-s3-upload-cleanup",
+    "livewireform", "livewiremake", "livewirepublish", "makecast", "makeclass", "makecomponent",
+    "makecontroller", "makeenum", "makeexception", "makejob", "makelistener", "makenotification",
+    "makepolicy", "makerequest", "makesession-table", "mcpinspector", "migrate", "migratefresh",
+    "migratestatus", "modelprune", "modelshow", "nightwatchagent", "novacard", "novacheck-license",
+    "novatranslate", "octanefrankenphp", "octanestatus", "octanestop", "optimize", "optimizeclear", "pail",
+    "passportclient", "passportkeys", "pennantpurge", "pulseclear", "queuefailed", "queuemonitor",
+    "queueprune-batches", "reverbrestart", "routeclear", "sailpublish", "scheduleclear-cache",
+    "schedulefinish", "scheduleinterrupt", "schedulelist", "schedulerun", "schedulework", "schemadump",
+    "scoutflush", "scoutimport", "scoutsync-index-settings", "serve", "storageunlink", "telescopelist",
+    "test", "up", "vendorpublish", "viewclear", "wayfindergenerate"
+  ],
+  "10.x": [
+    "clear-compiled", "configshow", "dbtable", "down", "duskfails", "envdecrypt", "horizonlisten",
+    "horizonpause-supervisor", "horizonwork", "inertiastop-ssr", "migraterefresh", "novafield",
+    "octaneroadrunner", "octanestart", "octanestop", "optimize", "pulsecheck", "pulseclear", "pulserestart",
+    "queuelisten", "reverbrestart", "reverbstart", "scheduleclear-cache", "schedulelist", "serve",
+    "sparkinstall"
+  ],
+  "9.x": [
+    "cacheclear", "cachetable", "dbmonitor", "dbseed", "dbtable", "duskcomponent", "envdecrypt",
+    "horizonclear", "horizoncontinue", "horizonpublish", "horizonsupervisor", "horizonwork", "inspire",
+    "keygenerate", "list", "livewireconfigure-s3-upload-cleanup", "livewirediscover", "livewiremove",
+    "makecomponent", "makecontroller", "makejob", "makemodel", "makeresource", "migratestatus", "modelshow",
+    "notificationstable", "optimize", "optimizeclear", "packagediscover", "queuefailed-table",
+    "queuelisten", "queuemonitor", "queueprune-failed", "queuerestart", "queueretry-batch", "queuework",
+    "routelist", "sailinstall", "scheduleclear-cache", "schedulerun", "scoutdelete-index", "scoutimport",
+    "serve", "tinker", "vendorpublish"
+  ],
+  "8.x": [
+    "_complete", "cacheclear", "configcache", "configclear", "dbseed", "dbwipe", "eventlist",
+    "horizonclear", "inspire", "keygenerate", "list", "livewiremove", "livewirepublish", "livewirerm",
+    "makecontroller", "makepolicy", "novainstall", "novaupgrade", "octanestart", "packagediscover",
+    "passportclient", "passporthash", "passportkeys", "passportpurge", "queuefailed", "queuefailed-table",
+    "queuemonitor", "queuerestart", "queueretry-batch", "queuetable", "queuework", "routeclear",
+    "routelist", "sailadd", "schedulefinish", "scoutsync-index-settings", "serve", "sessiontable",
+    "sparkinstall", "telescopeinstall", "tinker", "uiauth", "viewcache"
+  ],
+  "7.x": [
+    "_complete", "cacheclear", "clear-compiled", "configclear", "dbseed", "dbwipe", "down",
+    "duskchrome-driver", "duskfails", "env", "eventcache", "horizon", "horizonlist", "horizonsupervisor",
+    "inertiamiddleware", "inertiastart-ssr", "keygenerate", "livewiredelete", "livewirediscover",
+    "livewirepublish", "makecontroller", "makefactory", "makejob", "makepolicy", "makerequest",
+    "makeresource", "makerule", "migratefresh", "migraterefresh", "migraterollback", "notificationstable",
+    "novadashboard", "optimizeclear", "packagediscover", "passportclient", "passportkeys", "queuerestart",
+    "queueretry", "queuework", "routeclear", "routelist", "sanctumprune-expired", "serve", "sessiontable",
+    "stubpublish", "telescopepublish", "vaporschedule", "vendorpublish"
+  ],
+  "6.x": [
+    "horizontimeout", "horizonwork", "livewireconfigure-s3-upload-cleanup", "novapublish",
+    "packagediscover", "queuefailed", "queuerestart", "sanctumprune-expired", "scoutflush", "storagelink",
+    "telescopepublish", "viewcache"
+  ],
+  "5.x": [
+    "cacheclear", "keygenerate", "list", "makecontroller", "makeevent", "makeexception", "makerequest",
+    "migrate", "optimize", "optimizeclear", "routelist", "schedulerun", "serve", "storagelink"
+  ]
+}

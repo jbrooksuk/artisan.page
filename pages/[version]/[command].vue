@@ -1,5 +1,6 @@
 <script setup>
 import { laravel } from '~/manifest.json'
+import seoCommandRoutes from '~/assets/seo-command-routes.json'
 import groupBy from 'lodash.groupby'
 
 const route = useRoute()
@@ -47,8 +48,46 @@ const sanitise = (text, max) => {
 }
 
 const cleanDescription = sanitise(command.description, 200)
-const metaDescription = sanitise(`php artisan ${command.name} — ${cleanDescription} — Laravel ${commandVersion}`, 155)
-const socialDescription = sanitise(`${cleanDescription} — Laravel ${commandVersion} Artisan command reference.`, 200)
+let metaDescription = sanitise(`php artisan ${command.name} — ${cleanDescription} — Laravel ${commandVersion}`, 155)
+let socialDescription = sanitise(`${cleanDescription} — Laravel ${commandVersion} Artisan command reference.`, 200)
+
+// Search Console's Pages export, positions 8–20 inclusive. Other versions keep their existing snippets.
+if (seoCommandRoutes[commandVersion]?.includes(commandName)) {
+  const summaries = {
+    'boost:install': 'Set up Laravel Boost guidelines, skills, and MCP for your coding tools.',
+    'breeze:install': 'Scaffold authentication with Laravel Breeze. Compare the stack argument and installation flags.',
+    'cache:clear': 'Flush the application cache. See the cache store argument and the --tags option.',
+    'config:clear': 'Clear cached configuration so Laravel reads your current config files again.',
+    'db:seed': 'Populate the database with seed data. Use --class to run a specific seeder or --database to select a connection.',
+    'install:api': 'Create API routes and install Laravel Sanctum, or choose Passport with --passport.',
+    'key:generate': 'Generate a Laravel application key (APP_KEY). Use --show to print it without changing files.',
+    'livewire:configure-s3-upload-cleanup': 'Set up S3 to delete temporary Livewire uploads older than 24 hours.',
+    'make:controller': 'Generate a controller class. See --resource, --api, and --invokable for different controller types.',
+    migrate: 'Run pending database migrations. See --path, --pretend to preview SQL, and --force for production.',
+    'migrate:fresh': 'Drop all tables and rerun the migrations. Use --seed to repopulate the database afterward.',
+    'migrate:rollback': 'Roll back the last batch of migrations. Use --step to control how many migrations are reverted.',
+    'migrate:status': 'Check which database migrations have run and which are still pending.',
+    'optimize:clear': 'Remove cached bootstrap files and clear Laravel caches with a single command.',
+    'queue:restart': 'Gracefully restart Laravel queue workers after they finish their current jobs.',
+    'queue:work': 'Run a queue worker. Set --queue to select queues, --tries for attempts, and --timeout for job time limits.',
+    'route:clear': 'Remove the cached route file so Laravel loads your current route definitions.',
+    'route:list': 'List registered routes and filter by HTTP method, route name, or URI path.',
+    'schedule:clear-cache': 'Clear cached scheduler mutexes to release stuck scheduled-task locks.',
+    'schedule:list': 'List scheduled tasks and their next run times. Sort by next run or choose a timezone.',
+    serve: 'Start Laravel’s local PHP development server. Set the bind address with --host and the port with --port.',
+    'storage:link': 'Create the public/storage symlink to storage/app/public so uploaded files can be served publicly.',
+    tinker: 'Open Laravel’s interactive PHP shell to try application code and work with Eloquent models.',
+    'wayfinder:generate': 'Generate typed route and controller action helpers for JavaScript and TypeScript.',
+  }
+  const summary = summaries[command.name] ?? cleanDescription.replace(/\.?$/, '.')
+  const reference = ['syntax', command.arguments.length && 'arguments', command.options.length && 'options'].filter(Boolean)
+  const usage = ` See ${new Intl.ListFormat('en', { type: 'conjunction' }).format(reference)}.`
+  const base = `php artisan ${command.name} in Laravel ${commandVersion}: ${summary}`
+  metaDescription = base.length + usage.length <= 155 && !summaries[command.name]
+    ? base + usage
+    : sanitise(base, 155)
+  socialDescription = metaDescription
+}
 
 const ogImageUrl = `https://artisan.page/og/${commandVersion}/${commandName}.png`
 
