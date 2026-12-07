@@ -1,10 +1,12 @@
 {
   "laravel": ["13.x", "12.x", "11.x", "10.x", "9.x", "8.x", "7.x", "6.x", "5.x"],
   "packages": [
+    "laravel/ai",
     "laravel/boost",
     "laravel/breeze",
     "laravel/cashier",
     "laravel/cashier-paddle",
+    "laravel/converse",
     "laravel/doctor",
     "laravel/dusk",
     "laravel/envoy",
@@ -36,10 +38,12 @@
   ],
   "configuration": {
      "13.x": [
+      "laravel/ai",
       "laravel/boost",
       "laravel/breeze",
       "laravel/cashier",
       "laravel/cashier-paddle",
+      "laravel/converse",
       "laravel/doctor",
       "laravel/dusk",
       "laravel/envoy",
@@ -70,6 +74,7 @@
       "inertiajs/inertia-laravel"
     ],
      "12.x": [
+      "laravel/ai",
       "laravel/boost",
       "laravel/breeze",
       "laravel/cashier",
