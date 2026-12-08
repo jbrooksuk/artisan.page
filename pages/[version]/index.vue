@@ -1,4 +1,6 @@
 <script setup>
+import { commandSlug } from '~/utils/command-slug.mjs'
+
 const route = useRoute()
 const version = route.params.version
 
@@ -52,7 +54,7 @@ useHead({
           '@type': 'ListItem',
           position: index + 1,
           name: `php artisan ${cmd.name}`,
-          url: `https://artisan.page/${version}/${cmd.name.replace(':', '')}`,
+          url: `https://artisan.page/${version}/${commandSlug(cmd.name)}`,
         })),
       }),
     },

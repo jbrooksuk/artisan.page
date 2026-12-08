@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { commandSlug } from '../utils/command-slug.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const siteUrl = 'https://artisan.page'
@@ -8,7 +9,7 @@ const siteUrl = 'https://artisan.page'
 const manifest = JSON.parse(await readFile(resolve(root, 'manifest.json'), 'utf8'))
 
 function commandUrl(version, command) {
-  return `${siteUrl}/${version}/${command.name.replaceAll(':', '')}.md`
+  return `${siteUrl}/${version}/${commandSlug(command.name)}.md`
 }
 
 function text(value) {

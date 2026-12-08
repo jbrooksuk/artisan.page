@@ -1,6 +1,7 @@
 <script setup>
 import { laravel } from '~/manifest.json'
 import seoCommandRoutes from '~/assets/seo-command-routes.json'
+import { commandSlug } from '~/utils/command-slug.mjs'
 import groupBy from 'lodash.groupby'
 
 const route = useRoute()
@@ -8,9 +9,7 @@ const commandName = route.params.command
 const commandVersion = route.params.version
 const commandData = await import(`../../assets/${commandVersion}.json`)
 const allCommands = commandData.default
-const command = allCommands.filter(
-  command => command.name.replace(':', '') === commandName
-)[0]
+const command = allCommands.find(command => commandSlug(command.name) === commandName)
 
 if (! command) {
   throw createError({
@@ -209,7 +208,7 @@ const sponsorClick = () => {
               :key="cmd.name"
               :command="cmd"
               :active="cmd.name === command.name"
-              :href="`/${commandVersion}/${cmd.name.replace(':', '')}`"
+              :href="`/${commandVersion}/${commandSlug(cmd.name)}`"
             />
           </div>
         </div>

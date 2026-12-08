@@ -33,6 +33,14 @@ describe('markdown middleware', () => {
     expect(body).toContain('## Synopsis')
   })
 
+  it('links to and serves a Markdown page for a command with multiple colons', async () => {
+    const path = '/13.x/converseschedulelist.md'
+    const index = await request('/13.x.md', null).response
+    expect(index).toContain(`[\`php artisan converse:schedule:list\`](https://artisan.page${path})`)
+    const body = await request(path, null).response
+    expect(body).toContain('# `php artisan converse:schedule:list`')
+  })
+
   it('ignores a trailing slash', async () => {
     const body = await request(`/${latest}/`).response
     expect(body).toContain(`# Laravel ${latest} Artisan commands`)

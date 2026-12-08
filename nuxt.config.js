@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { laravel } from './manifest'
+import { commandSlug } from './utils/command-slug.mjs'
 
 const prerenderRoutes = laravel.flatMap((version) => {
   let commands
@@ -13,11 +14,10 @@ const prerenderRoutes = laravel.flatMap((version) => {
     `/${version}`,
     `/${version}.md`,
     `/og/${version}.png`,
-    ...commands.flatMap(c => [
-      `/${version}/${c.name.replace(':', '')}`,
-      `/${version}/${c.name.replace(':', '')}.md`,
-      `/og/${version}/${c.name.replace(':', '')}.png`,
-    ]),
+    ...commands.flatMap(({ name }) => {
+      const path = `/${version}/${commandSlug(name)}`
+      return [path, `${path}.md`, `/og${path}.png`]
+    }),
   ]
 })
 

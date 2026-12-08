@@ -1,3 +1,4 @@
+import { commandSlug } from '~/utils/command-slug.mjs'
 import { loadCommandsFor, renderCommandSvg, renderOgPng } from '../../../utils/og'
 
 const sanitise = (text, max) => {
@@ -11,17 +12,17 @@ const sanitise = (text, max) => {
 export default defineEventHandler(async (event) => {
   const params = event.context.params || {}
   const version = params.version
-  const commandSlug = (params.command ?? params['command.png'] ?? '').replace(/\.png$/, '')
+  const slug = (params.command ?? params['command.png'] ?? '').replace(/\.png$/, '')
   const commands = await loadCommandsFor(version)
 
   if (!commands) {
     throw createError({ statusCode: 404, statusMessage: `Unknown version: ${version}` })
   }
 
-  const command = commands.find(c => c.name.replace(':', '') === commandSlug)
+  const command = commands.find(c => commandSlug(c.name) === slug)
 
   if (!command) {
-    throw createError({ statusCode: 404, statusMessage: `Unknown command: ${commandSlug}` })
+    throw createError({ statusCode: 404, statusMessage: `Unknown command: ${slug}` })
   }
 
   const svg = renderCommandSvg({

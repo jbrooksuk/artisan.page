@@ -1,4 +1,5 @@
 import { laravel } from '../../manifest.json'
+import { commandSlug } from '~/utils/command-slug.mjs'
 
 const versionMap = {
   '13.x': () => import('~/assets/13.x.json'),
@@ -93,7 +94,7 @@ function renderVersionIndex(version, commands, isMarkdownPath) {
   lines.push('## Commands')
   lines.push('')
   for (const cmd of commands) {
-    const slug = cmd.name.replace(':', '')
+    const slug = commandSlug(cmd.name)
     const desc = cmd.description ? ` — ${cmd.description}` : ''
     const markdownExtension = isMarkdownPath ? '.md' : ''
     lines.push(`- [\`php artisan ${cmd.name}\`](https://artisan.page/${version}/${slug}${markdownExtension})${desc}`)
@@ -153,7 +154,7 @@ function renderCommand(command, version, isMarkdownPath) {
     }
   }
 
-  const slug = command.name.replace(':', '')
+  const slug = commandSlug(command.name)
   lines.push('')
   lines.push(`Source: https://artisan.page/${version}/${slug}${isMarkdownPath ? '.md' : ''}`)
   return lines.join('\n')
@@ -182,7 +183,7 @@ export default defineEventHandler(async (event) => {
   } else if (parsed.route === 'command') {
     if (!laravel.includes(parsed.version)) return
     const commands = (await versionMap[parsed.version]()).default
-    const match = commands.find((c) => c.name.replace(':', '') === parsed.command)
+    const match = commands.find((c) => commandSlug(c.name) === parsed.command)
     if (!match) return
     body = renderCommand(match, parsed.version, parsed.isMarkdownPath)
   }

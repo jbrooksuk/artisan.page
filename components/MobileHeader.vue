@@ -1,6 +1,7 @@
 <script setup>
 import { Menu, MenuButton, MenuItems, MenuItem } from '@headlessui/vue'
 import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid'
+import { commandSlug } from '~/utils/command-slug.mjs'
 
 const props = defineProps({
   commandName: {
@@ -52,7 +53,7 @@ const showSearch = ref(false)
               <div class="py-1">
                 <MenuItem v-for="cmd in commands" :key="cmd.name" v-slot="{ active }" as="div">
                   <NuxtLink
-                    :to="`/${version}/${cmd.name.replace(':', '')}`"
+                    :to="`/${version}/${commandSlug(cmd.name)}`"
                     :class="[
                       active ? 'bg-gray-100 dark:bg-gray-800' : '',
                       cmd.name === commandName ? 'text-artisan-accent' : 'text-gray-700 dark:text-gray-400',

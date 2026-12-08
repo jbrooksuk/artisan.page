@@ -111,6 +111,7 @@
 
 <script>
 import { copyToClipboard, dataSortBy } from 'usemods'
+import { commandSlug } from '~/utils/command-slug.mjs'
 
 export default {
   props: {
@@ -143,7 +144,7 @@ export default {
       })
     },
     slug() {
-      return this.command.name.replace(':', '')
+      return commandSlug(this.command.name)
     },
     synopsisArgs() {
       // Extract everything after the command name from the synopsis

@@ -29,7 +29,7 @@ describe('GET /api/__sitemap__/urls', () => {
         readFileSync(new URL(`../../assets/${version}.json`, import.meta.url), 'utf-8'),
       )
       for (const command of commands) {
-        const loc = `/${version}/${command.name.replace(':', '')}`
+        const loc = `/${version}/${command.name.split(':').join('')}`
         expect(locs.has(loc), loc).toBe(true)
       }
     }

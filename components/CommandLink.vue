@@ -28,6 +28,7 @@
 
 <script>
 import { scrollToAnchor } from 'usemods'
+import { commandSlug } from '~/utils/command-slug.mjs'
 import { stripConsole } from '~/utils/console-format'
 
 export default {
@@ -44,7 +45,7 @@ export default {
   },
   computed: {
     slug() {
-      return this.command.name.replace(':', '')
+      return commandSlug(this.command.name)
     },
     cleanDescription() {
       return stripConsole(this.command.description)

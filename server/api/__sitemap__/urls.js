@@ -1,4 +1,5 @@
 import { laravel } from '../../../manifest.json'
+import { commandSlug } from '~/utils/command-slug.mjs'
 
 const versionMap = {
   '13.x': () => import('~/assets/13.x.json'),
@@ -52,7 +53,7 @@ export default defineSitemapEventHandler(async () => {
     const commands = await versionMap[version]()
 
     return commands.default.map((command) => ({
-      loc: `/${version}/${command.name.replace(':', '')}`,
+      loc: `/${version}/${commandSlug(command.name)}`,
       changefreq: changeFrequency(version),
       priority: versionPriority(version),
       lastmod: lastMod(version),
