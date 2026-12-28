@@ -33,7 +33,7 @@
     "mousetrap": "^1.6.5",
     "nuxt": "^4.3.1",
     "postcss": "^8.4.31",
-    "usemods": "^1.1.0",
+    "usemods": "^2.0.0",
     "vitest": "^5.0.0",
     "vue-router": "^5.0.3"
   },
