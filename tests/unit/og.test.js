@@ -41,6 +41,16 @@ describe('renderCommandSvg', () => {
     expect(svg).toContain('x'.repeat(87) + '...')
   })
 
+  it('does not split a surrogate pair at the truncation boundary', () => {
+    const boundaryDescription = 'a'.repeat(86) + '😀tail'
+    const boundarySvg = renderCommandSvg({ command: 'noop', description: boundaryDescription, version: null })
+    expect(boundarySvg).toContain('a'.repeat(86) + '...')
+
+    const controlDescription = 'a'.repeat(85) + '😀' + 'b'.repeat(10)
+    const controlSvg = renderCommandSvg({ command: 'noop', description: controlDescription, version: null })
+    expect(controlSvg).toContain('a'.repeat(85) + '😀...')
+  })
+
   it('falls back to the tagline and omits the version line when absent', () => {
     const svg = renderCommandSvg({ command: 'noop', description: null, version: null })
     expect(svg).toContain('The Laravel Artisan Cheatsheet')
