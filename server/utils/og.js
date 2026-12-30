@@ -165,5 +165,12 @@ function escapeXml(str) {
 
 function truncate(str, maxLen) {
   if (str.length <= maxLen) return str
-  return str.slice(0, maxLen - 3) + '...'
+  const end = maxLen - 3
+  let prefix = str.slice(0, end)
+  const lastChar = prefix.charCodeAt(prefix.length - 1)
+  const nextChar = str.charCodeAt(end)
+  if (lastChar >= 0xD800 && lastChar <= 0xDBFF && nextChar >= 0xDC00 && nextChar <= 0xDFFF) {
+    prefix = prefix.slice(0, -1)
+  }
+  return prefix + '...'
 }
